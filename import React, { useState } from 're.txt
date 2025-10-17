@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+import './App.css'; // CSS styling
+
+const products = [
+  {
+    id: 1,
+    name: 'Laptop',
+    price: '$1000',
+    shortDesc: 'High-performance laptop',
+    fullDesc: 'This is a high-performance laptop suitable for students and professionals.',
+    image: 'laptop.jpg'
+  },
+  {
+    id: 2,
+    name: 'Smartphone',
+    price: '$500',
+    shortDesc: 'Latest model smartphone',
+    fullDesc: 'Latest smartphone with advanced features and long battery life.',
+    image: 'phone.jpg'
+  }
+];
+
+function App() {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  return (
+    <div className="App">
+      <h1>Product List</h1>
+      <div className="product-list">
+        {products.map(product => (
+          <div key={product.id} className="product-card" onClick={() => setSelectedProduct(product)}>
+            <h2>{product.name}</h2>
+            <p>{product.price}</p>
+            <p>{product.shortDesc}</p>
+          </div>
+        ))}
+      </div>
+
+      {selectedProduct && (
+        <div className="popup">
+          <div className="popup-content">
+            <button onClick={() => setSelectedProduct(null)}>Close</button>
+            <h2>{selectedProduct.name}</h2>
+            <img src={selectedProduct.image} alt={selectedProduct.name} />
+            <p>{selectedProduct.fullDesc}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
